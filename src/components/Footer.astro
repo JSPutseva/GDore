@@ -1,5 +1,11 @@
 ---
 import { allCredits } from '../lib/art';
+import { useT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const t = useT(Astro.props.lang);
 
 const year = new Date().getFullYear();
 const credits = Object.entries(allCredits);
@@ -8,19 +14,20 @@ const credits = Object.entries(allCredits);
 <footer class="border-t border-hair px-6 pt-20 pb-14">
   <div class="reveal-group mx-auto max-w-5xl text-center">
     <p class="fade text-[2.5rem] font-bold text-gold">Gustave Doré</p>
-    <p style="--d:.2s" class="fade label mt-3 text-paper-dim">1832 <span aria-hidden="true">—</span><span class="sr-only">to</span> 1883</p>
+    <p style="--d:.2s" class="fade label mt-3 text-paper-dim">1832 <span aria-hidden="true">—</span><span class="sr-only">{t.to}</span> 1883</p>
 
     <details class="credits mx-auto mt-14 max-w-3xl text-left">
       <summary class="label cursor-pointer text-center text-paper-dim hover:text-gold">
-        Image sources ({credits.length})
+        {t.imageSources} ({credits.length})
       </summary>
       <p class="mt-6 text-[0.9375rem] text-paper-dim">
-        All works shown are by Gustave Doré and are in the public domain. Scans come from Wikimedia Commons, and the engravings have been converted to grayscale for this exhibition.
+        {t.creditsNote}
       </p>
+      {t.quotesNote && <p class="mt-3 text-[0.9375rem] text-paper-dim">{t.quotesNote}</p>}
       <ul class="mt-6 columns-1 gap-8 text-[0.875rem] leading-relaxed text-paper/70 sm:columns-2" role="list">
         {credits.map(([, c]) => (
           <li class="break-inside-avoid">
-            <a href={c.page} class="link-plain" rel="noopener">{c.file}</a>
+            <a href={c.page} class="link-plain" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">{c.file}</a>
             <span class="text-paper-dim"> · {c.license}</span>
           </li>
         ))}
@@ -28,7 +35,7 @@ const credits = Object.entries(allCredits);
     </details>
 
     <p class="mt-14 text-[0.9375rem] text-paper-dim">
-      A one-page exhibition. Designed &amp; built by JannaP, {year}. Set in Libre Bodoni.
+      {t.colophon(year)}
     </p>
   </div>
 </footer>

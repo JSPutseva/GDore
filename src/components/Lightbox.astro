@@ -1,5 +1,11 @@
 ---
 // One shared <dialog> for every plate on the page. Links with [data-lightbox] still work without JS (they open the image).
+import { useT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const t = useT(Astro.props.lang);
 ---
 
 <dialog class="lightbox" aria-labelledby="lb-title" data-lightbox-dialog>
@@ -14,17 +20,17 @@
       <p class="truncate text-[0.875rem] text-paper-dim" data-meta></p>
     </div>
     <div class="flex shrink-0 items-center gap-1 sm:gap-2">
-      <button type="button" class="lb-btn" data-prev aria-label="Previous plate">
+      <button type="button" class="lb-btn" data-prev aria-label={t.prevPlate}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
       </button>
       <span class="label w-16 text-center text-paper-dim" data-count aria-live="polite"></span>
-      <button type="button" class="lb-btn" data-next aria-label="Next plate">
+      <button type="button" class="lb-btn" data-next aria-label={t.nextPlate}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
       </button>
-      <button type="button" class="lb-btn" data-zoom aria-pressed="false" aria-label="Zoom">
+      <button type="button" class="lb-btn" data-zoom aria-pressed="false" aria-label={t.zoom}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L20 20M10.5 7.5v6M7.5 10.5h6" /></svg>
       </button>
-      <button type="button" class="lb-btn" data-close aria-label="Close">
+      <button type="button" class="lb-btn" data-close aria-label={t.close}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
     </div>

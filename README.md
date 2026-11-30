@@ -19,13 +19,26 @@ Requires Node ≥ 22.12. Astro is pinned to the 7.3 line because 7.4 needs Node 
 
 | Path | What |
 | --- | --- |
-| `src/data/works.ts` | Rooms and plates: titles, quotations, wall texts, alt text |
+| `src/data/works.ts` | Rooms and plates: titles, quotations, wall texts, alt text (English) |
+| `src/data/fr.ts` | French translations of all content |
+| `src/i18n/ui.ts` | Interface strings in both languages |
 | `src/data/timeline.ts` | Biography intro and chronology |
 | `src/data/collections.ts` | Featured museums and the full index (from Wikidata, Nov 2026) |
 | `src/data/sources.json` | Image slug → Wikimedia Commons file |
 | `src/data/credits.json` | Generated licence and source page for each image |
 | `src/assets/art/` | Processed artwork, committed so builds never hit Commons |
 | `src/components/` | Hero, Nav, Biography, Works/Plate, Lightbox, Collections, Footer |
+
+## Languages
+
+English is at `/` and French at `/fr/`. Both pages render the same components (`src/components/Page.astro`) with a `lang` prop. The EN / FR switcher in the nav keeps the visitor's place (section or room) when they switch.
+
+- UI strings: `src/i18n/ui.ts`
+- French content: `src/data/fr.ts`, keyed to the English data. A missing French entry fails the build.
+- French spacing is automatic: write a normal space before `; : ! ?` and inside `« »`, and the build turns it into a narrow no-break space.
+- Quotations on the French page:
+  - Bible verses use the Louis Segond (1910) translation.
+  - Dante, Cervantes, Milton, Coleridge and Poe are quoted in the original language, with a free French translation underneath.
 
 ## Images
 

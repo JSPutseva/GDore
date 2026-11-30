@@ -2,14 +2,17 @@
 import { Picture, getImage } from 'astro:assets';
 import { art, credit } from '../lib/art';
 import type { Plate, Room } from '../data/works';
+import { useT, type Lang } from '../i18n/ui';
 
 interface Props {
+  lang: Lang;
   plate: Plate & { no: number };
   room: Room;
   flip: boolean;
 }
 
-const { plate, room, flip } = Astro.props;
+const { lang, plate, room, flip } = Astro.props;
+const t = useT(lang);
 const img = art(plate.slug);
 const src = credit(plate.slug);
 const landscape = img.width / img.height > 1.05;
@@ -32,7 +35,7 @@ const captionId = `cap-${plate.slug}`;
     data-height={full.attributes.height}
     aria-describedby={captionId}
   >
-    <span class="sr-only">Enlarge plate {plate.no}: {plate.title}</span>
+    <span class="sr-only">{t.enlarge} {plate.no}{t.colon} {plate.title}</span>
     <Picture
       src={img}
       formats={['avif']}
@@ -44,11 +47,11 @@ const captionId = `cap-${plate.slug}`;
       loading="lazy"
       decoding="async"
     />
-    <span class="zoom-hint label" aria-hidden="true">View</span>
+    <span class="zoom-hint label" aria-hidden="true">{t.view}</span>
   </a>
 
   <figcaption id={captionId} class="plate-caption">
-    <p class="fade label text-gold" style="--d:.5s">Cat. {no}</p>
+    <p class="fade label text-gold" style="--d:.5s">{t.cat} {no}</p>
     <h4 style="--d:.65s" class="fade mt-3 text-[1.625rem] leading-tight italic text-balance sm:text-[1.875rem]">{plate.title}</h4>
     {plate.quote && (
       <blockquote class="fade quote" style="--d:.8s">
@@ -61,15 +64,20 @@ const captionId = `cap-${plate.slug}`;
         ))}
       </blockquote>
     )}
+    {plate.translation && (
+      <p class="fade translation" style="--d:.88s">
+        <span class="sr-only">{t.translation}{t.colon} </span>{plate.translation}
+      </p>
+    )}
     <dl class="fade meta" style="--d:.95s">
-      <dt class="sr-only">Source text</dt>
+      <dt class="sr-only">{t.sourceText}</dt>
       <dd>{room.title}, {plate.ref}</dd>
-      <dt class="sr-only">Medium</dt>
-      <dd>Wood engraving after Gustave Doré, {room.year}</dd>
+      <dt class="sr-only">{t.medium}</dt>
+      <dd>{t.woodEngraving}, {room.year}</dd>
     </dl>
     {plate.note && <p class="fade note" style="--d:1.05s">{plate.note}</p>}
-    <a href={src.page} class="fade link label mt-5 inline-block text-paper-dim" style="--d:1.15s" rel="noopener">
-      Source<span class="sr-only">: {src.file} on Wikimedia Commons</span>
+    <a href={src.page} class="fade link label mt-5 inline-block text-paper-dim" style="--d:1.15s" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
+      {t.source}<span class="sr-only">{t.colon} {src.file} {t.onCommons}</span>
     </a>
   </figcaption>
 </figure>
@@ -178,6 +186,27 @@ const captionId = `cap-${plate.slug}`;
     font-size: 1.125rem;
     line-height: 1.6;
     color: rgb(233 227 211 / 0.88);
+  }
+
+  .translation {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    font-style: italic;
+    color: var(--color-paper-dim);
+  }
+  .plate:not(.is-flipped) .translation {
+    padding-left: 1.25rem;
+  }
+  @media (min-width: 1024px) {
+    .plate.is-flipped .translation {
+      padding-right: 1.25rem;
+    }
+  }
+  @media (max-width: 1023px) {
+    .plate.is-flipped .translation {
+      padding-left: 1.25rem;
+    }
   }
 
   .meta {

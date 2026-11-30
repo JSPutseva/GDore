@@ -1,23 +1,31 @@
 ---
 import SectionHead from './SectionHead.astro';
 import Plate from './Plate.astro';
-import { rooms, catalogue } from '../data/works';
+import RoomNav from './RoomNav.astro';
+import { getRooms, getCatalogue } from '../data/content';
+import { useT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const rooms = getRooms(lang);
+const catalogue = getCatalogue(lang);
 ---
 
 <section id="works" class="relative py-28 sm:py-40" aria-labelledby="works-title">
-  <SectionHead kicker={`${rooms.length} rooms · ${catalogue.length} plates`} title="Works" id="works-title">
-    <p>
-      Doré drew; master engravers cut his drawings into boxwood blocks, and the blocks were printed by the thousand.
-      Each room below holds one book. Select a plate to see it larger, and zoom in to follow the engraver’s line.
-    </p>
+  <RoomNav lang={lang} />
+  <SectionHead kicker={t.worksKicker(rooms.length, catalogue.length)} title={t.worksTitle} id="works-title">
+    <p>{t.worksIntro}</p>
   </SectionHead>
 
-  <nav aria-label="Rooms" class="reveal-group mx-auto mt-20 max-w-5xl px-6">
+  <nav aria-label={t.roomsAria} class="reveal-group mx-auto mt-20 max-w-5xl px-6">
     <ol class="room-index">
       {rooms.map((r, i) => (
         <li class="fade" style={`--d:${0.1 + i * 0.08}s`}>
           <a href={`#room-${r.id}`} class="room-index-link">
-            <span class="label text-gold-dim">Room {r.numeral}</span>
+            <span class="label text-gold-dim">{t.room} {r.numeral}</span>
             <span class="mt-1 block text-[1.125rem] leading-snug italic">{r.title}</span>
             <span class="mt-1 block text-[0.8125rem] text-paper-dim">{r.year}</span>
           </a>
@@ -29,7 +37,7 @@ import { rooms, catalogue } from '../data/works';
   {rooms.map((room) => (
     <section id={`room-${room.id}`} class="room" aria-labelledby={`room-${room.id}-title`}>
       <header class="reveal-group mx-auto max-w-3xl px-6 text-center">
-        <p class="fade label text-gold">Room {room.numeral}</p>
+        <p class="fade label text-gold">{t.room} {room.numeral}</p>
         <h3 id={`room-${room.id}-title`} style="--d:.15s" class="fade mt-4 text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1.05] italic text-balance">
           {room.title}
         </h3>
@@ -40,7 +48,7 @@ import { rooms, catalogue } from '../data/works';
       <div class="mx-auto mt-20 max-w-7xl space-y-28 px-6 sm:mt-28 sm:space-y-40 lg:px-10">
         {catalogue
           .filter((p) => p.room.id === room.id)
-          .map((plate, i) => <Plate plate={plate} room={room} flip={i % 2 === 1} />)}
+          .map((plate, i) => <Plate lang={lang} plate={plate} room={room} flip={i % 2 === 1} />)}
       </div>
     </section>
   ))}

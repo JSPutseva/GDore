@@ -211,7 +211,7 @@ export const elsewhere = [
 ];
 
 export const inPrint = [
-  { name: 'Gallica (BnF)', what: 'Scans of the original French editions, including London: A Pilgrimage.', url: 'https://gallica.bnf.fr/services/engine/search/sru?operation=searchRetrieve&version=1.2&query=%28gallica%20all%20%22Gustave%20Dor%C3%A9%22%29' },
+  { name: 'Gallica (BnF)', what: 'Scans of the original editions, including London: A Pilgrimage.', url: 'https://gallica.bnf.fr/services/engine/search/sru?operation=searchRetrieve&version=1.2&query=%28gallica%20all%20%22Gustave%20Dor%C3%A9%22%29' },
   { name: 'Internet Archive', what: 'Complete illustrated books, free to read and download.', url: 'https://archive.org/search?query=%22Gustave+Dor%C3%A9%22&and%5B%5D=mediatype%3A%22texts%22' },
   { name: 'Wikimedia Commons', what: 'Thousands of high-resolution scans of the engravings, free to reuse.', url: 'https://commons.wikimedia.org/wiki/Category:Gustave_Dor%C3%A9' },
 ];

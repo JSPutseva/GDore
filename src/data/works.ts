@@ -4,6 +4,8 @@ export interface Plate {
   title: string;
   /** Lines from the text the plate illustrates */
   quote?: string;
+  /** Translation of the quote, shown when the quote is not in the page language */
+  translation?: string;
   /** Where in the book: canto, book & lines, chapter, verse… */
   ref: string;
   /** Short curator's note */
@@ -15,6 +17,8 @@ export interface Room {
   id: string;
   numeral: string;
   title: string;
+  /** Compact label for the room bar */
+  short: string;
   author: string;
   year: number;
   wall: string;
@@ -26,6 +30,7 @@ export const rooms: Room[] = [
     id: 'inferno',
     numeral: 'I',
     title: 'The Inferno',
+    short: 'Inferno',
     author: 'Dante Alighieri',
     year: 1861,
     wall:
@@ -65,6 +70,7 @@ export const rooms: Room[] = [
     id: 'paradise-lost',
     numeral: 'II',
     title: 'Paradise Lost',
+    short: 'Paradise Lost',
     author: 'John Milton',
     year: 1866,
     wall:
@@ -112,6 +118,7 @@ export const rooms: Room[] = [
     id: 'bible',
     numeral: 'III',
     title: 'The Holy Bible',
+    short: 'The Bible',
     author: 'La Grande Bible de Tours',
     year: 1866,
     wall:
@@ -151,6 +158,7 @@ export const rooms: Room[] = [
     id: 'don-quixote',
     numeral: 'IV',
     title: 'Don Quixote',
+    short: 'Don Quixote',
     author: 'Miguel de Cervantes',
     year: 1863,
     wall:
@@ -182,6 +190,7 @@ export const rooms: Room[] = [
     id: 'ancient-mariner',
     numeral: 'V',
     title: 'The Rime of the Ancient Mariner',
+    short: 'Ancient Mariner',
     author: 'Samuel Taylor Coleridge',
     year: 1876,
     wall:
@@ -221,6 +230,7 @@ export const rooms: Room[] = [
     id: 'london',
     numeral: 'VI',
     title: 'London: A Pilgrimage',
+    short: 'London',
     author: 'with Blanchard Jerrold',
     year: 1872,
     wall:
@@ -257,6 +267,7 @@ export const rooms: Room[] = [
     id: 'the-raven',
     numeral: 'VII',
     title: 'The Raven',
+    short: 'The Raven',
     author: 'Edgar Allan Poe',
     year: 1884,
     wall:

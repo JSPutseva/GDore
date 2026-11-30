@@ -1,39 +1,62 @@
 ---
 import { Picture } from 'astro:assets';
 import { art } from '../lib/art';
+import satan from '../assets/art/satan-cutout.png';
+import { useT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const t = useT(Astro.props.lang);
 ---
 
-<section id="top" class="hero relative h-[100svh] min-h-[34rem] overflow-hidden bg-ink" aria-labelledby="hero-title">
+<!-- Tall section + sticky stage: the scene stays pinned while you scroll through Satan's fall -->
+<section id="top" class="hero relative h-[190svh] bg-ink" aria-labelledby="hero-title">
+<div class="hero-stage sticky top-0 h-[100svh] min-h-[34rem] overflow-hidden">
   <div class="hero-frame">
     <div class="hero-parallax">
-      <Picture
-        src={art('pl-satan-flight')}
-        formats={['avif']}
-        widths={[720, 960, 1280, 1600, 1867]}
-        width={1867}
-        quality={60}
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-        alt="Satan, with bat wings outstretched, dives headfirst through shafts of starlight toward the curve of the Earth. Engraving by Gustave Doré for Paradise Lost."
-        class="hero-img"
-      />
+      <!-- The plate box reproduces object-fit: cover, so the cut-out stays locked to the engraving at any size -->
+      <div class="plate">
+        <div class="plate-inner">
+          <Picture
+            src={art('pl-satan-flight-clean')}
+            formats={['avif']}
+            widths={[720, 960, 1280, 1600, 1867]}
+            width={1867}
+            quality={60}
+            sizes="max(100vw, 80svh)"
+            loading="eager"
+            fetchpriority="high"
+            alt={t.heroAlt}
+            class="hero-img"
+          />
+          <Picture
+            src={satan}
+            formats={['avif', 'webp']}
+            widths={[480, 854, 1280, 1416]}
+            width={1416}
+            quality={70}
+            sizes="max(46vw, 37svh)"
+            loading="eager"
+            alt=""
+            class="satan"
+            data-satan
+          />
+        </div>
+      </div>
     </div>
     <div class="vignette" aria-hidden="true"></div>
 
-    <p class="born">He was born in 1832,<br />Strasbourg, France</p>
-    <p class="plate-credit label">Paradise Lost <span aria-hidden="true">·</span> Book III <span aria-hidden="true">·</span> 1866</p>
+    <p class="born">{t.heroBorn[0]}<br />{t.heroBorn[1]}</p>
+    <p class="plate-credit label">{t.heroCredit[0]} <span aria-hidden="true">·</span> {t.heroCredit[1]} <span aria-hidden="true">·</span> {t.heroCredit[2]}</p>
   </div>
 
   <div class="hero-title-wrap">
     <h1 id="hero-title" class="hero-title">Gustave Doré</h1>
-    <p class="hero-dates label">1832 <span aria-hidden="true">—</span><span class="sr-only">to</span> 1883 <span aria-hidden="true">·</span> An exhibition in seven rooms</p>
+    <p class="hero-dates label">1832 <span aria-hidden="true">—</span><span class="sr-only">{t.to}</span> 1883 <span aria-hidden="true">·</span> {t.heroTagline}</p>
   </div>
 
-  <a href="#biography" class="scroll-cue label" aria-label="Enter the exhibition">
-    <span class="scroll-line" aria-hidden="true"></span>
-    Enter
-  </a>
+</div>
 </section>
 
 <style>
@@ -62,16 +85,46 @@ import { art } from '../lib/art';
   .hero-parallax {
     position: absolute;
     inset: 0;
+    container-type: size;
   }
 
-  .hero-frame :global(.hero-img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 40%;
+  /* Plate box = the engraving at "cover" size, anchored 50% / 40% like object-position */
+  .plate {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    width: max(100cqw, 100cqh * 1867 / 2325);
+    aspect-ratio: 1867 / 2325;
+    transform: translate(-50%, -40%);
+  }
+  .plate-inner {
+    position: absolute;
+    inset: 0;
     animation:
       ken-burns 26s var(--ease-gallery) both,
       from-dark 3.2s var(--ease-gallery) both;
+  }
+  .plate-inner :global(.hero-img) {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Satan, cut out and laid exactly over where he was engraved (measured: 541,523 at 60.3% on the 1867px plate).
+     --fall (0 → 1, set on scroll) sends him tumbling into the dark bottom-left corner. */
+  .plate-inner :global(.satan) {
+    position: absolute;
+    left: 28.977%;
+    top: 22.4946%;
+    width: 45.7418%;
+    height: auto;
+    transform-origin: 40% 55%;
+    transform:
+      translate(calc(var(--fall, 0) * -150%), calc(var(--fall, 0) * 135%))
+      rotate(calc(var(--fall, 0) * -40deg))
+      scale(calc(1 - var(--fall, 0) * 0.5));
+    filter: brightness(calc(1 - var(--fall, 0) * 0.8));
+    opacity: calc(1 - max(0, var(--fall, 0) - 0.55) * 2.2);
+    will-change: transform;
   }
 
   .vignette {
@@ -149,40 +202,6 @@ import { art } from '../lib/art';
     }
   }
 
-  .scroll-cue {
-    position: absolute;
-    left: 50%;
-    bottom: 1.5rem;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-    color: var(--color-paper-dim);
-    text-decoration: none;
-    transition: color 0.3s;
-    animation: fade-in 2s var(--ease-gallery) 2.6s both;
-  }
-  .scroll-cue:hover {
-    color: var(--color-gold);
-  }
-  .scroll-line {
-    position: relative;
-    width: 1px;
-    height: 3rem;
-    background: var(--color-hair);
-    overflow: hidden;
-  }
-  .scroll-line::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    top: -40%;
-    height: 40%;
-    background: var(--color-gold);
-    animation: drip 2.4s var(--ease-gallery) infinite;
-  }
-
   @keyframes ken-burns {
     from { transform: scale(1.14) translateY(2%); }
     to { transform: scale(1.02); }
@@ -199,29 +218,44 @@ import { art } from '../lib/art';
     from { opacity: 0; }
     to { opacity: 1; }
   }
-  @keyframes drip {
-    to { top: 100%; }
-  }
 
-  /* Scroll-linked parallax where supported: the plate sinks, the title lifts away. */
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .hero-parallax {
-        animation: sink linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0 100svh;
-      }
-      .hero-title-wrap {
-        animation: lift linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0 70svh;
-      }
-      @keyframes sink {
-        to { transform: translateY(18%); opacity: 0.35; }
-      }
-      @keyframes lift {
-        to { transform: translateY(-35%); opacity: 0; }
-      }
+  /* No pinned stretch when motion is reduced: the hero is a plain screen-high section */
+  @media (prefers-reduced-motion: reduce) {
+    .hero {
+      height: auto;
     }
   }
+
+  /* Scroll scene, driven by --p (0 → 1 across the pinned stretch): the title lifts away, the plate dims */
+  .hero-title-wrap {
+    transform: translateY(calc(var(--p, 0) * -40%));
+    opacity: calc(1 - var(--p, 0) * 2.4);
+  }
+  .hero-parallax {
+    filter: brightness(calc(1 - var(--p, 0) * 0.55));
+  }
 </style>
+
+<script>
+  // Satan falls as you scroll: progress 0 → 1 over most of the hero, eased like gravity (slow start, accelerating).
+  const hero = document.getElementById('top')!;
+  const satan = hero.querySelector<HTMLElement>('[data-satan]')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let queued = false;
+
+  function update() {
+    queued = false;
+    const range = hero.offsetHeight - window.innerHeight;
+    const p = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+    hero.style.setProperty('--p', p.toFixed(4));
+    if (reduce.matches) satan.style.removeProperty('--fall');
+    else satan.style.setProperty('--fall', Math.min(1, (p / 0.9) ** 1.6).toFixed(4)); // done just before the pin releases
+  }
+  const onScroll = () => {
+    if (!queued) (queued = true), requestAnimationFrame(update);
+  };
+  update();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  reduce.addEventListener('change', update);
+</script>

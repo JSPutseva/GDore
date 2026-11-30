@@ -2,15 +2,23 @@
 import { Picture } from 'astro:assets';
 import SectionHead from './SectionHead.astro';
 import { art, credit } from '../lib/art';
-import { intro, timeline } from '../data/timeline';
-import { rooms } from '../data/works';
+import { getIntro, getTimeline, getRooms } from '../data/content';
+import { useT, type Lang } from '../i18n/ui';
 
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const intro = getIntro(lang);
+const timeline = getTimeline(lang);
+const rooms = getRooms(lang);
 const portrait = credit('portrait-nadar');
 const roomNumeral = (id?: string) => rooms.find((r) => r.id === id)?.numeral;
 ---
 
 <section id="biography" class="relative py-28 sm:py-40" aria-labelledby="biography-title">
-  <SectionHead kicker="The Artist" title="Biography" id="biography-title" />
+  <SectionHead kicker={t.bioKicker} title={t.bioTitle} id="biography-title" />
 
   <div class="mx-auto mt-20 grid max-w-6xl gap-16 px-6 sm:mt-28 lg:grid-cols-12 lg:gap-20">
     <figure class="reveal-group lg:col-span-5">
@@ -24,13 +32,13 @@ const roomNumeral = (id?: string) => rooms.find((r) => r.id === id)?.numeral;
             quality={70}
             loading="lazy"
             sizes="(min-width: 1024px) 420px, 90vw"
-            alt="Photographic portrait of a young Gustave Doré, seated, wearing a checked scarf, his hair swept back."
+            alt={t.portraitAlt}
             class="w-full"
           />
         </div>
         <figcaption style="--d:.6s" class="fade mt-6 text-[0.9375rem] leading-snug text-paper-dim">
-          <span class="italic text-paper">Gustave Doré</span>, photographed by Nadar.
-          <a href={portrait.page} class="link ml-1 whitespace-nowrap" rel="noopener">Source</a>
+          <span class="italic text-paper">Gustave Doré</span>, {t.portraitCaption}
+          <a href={portrait.page} class="link ml-1 whitespace-nowrap" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">{t.source}</a>
         </figcaption>
       </div>
     </figure>
@@ -40,7 +48,7 @@ const roomNumeral = (id?: string) => rooms.find((r) => r.id === id)?.numeral;
         {intro.map((p, i) => <p class:list={['fade', i === 0 ? 'dropcap' : 'text-paper/85']} style={`--d:${i * 0.25}s`}>{p}</p>)}
       </div>
 
-      <ol class="timeline mt-20" aria-label="Chronology">
+      <ol class="timeline mt-20" aria-label={t.chronology}>
         {timeline.map((m) => (
           <li class="reveal-group moment">
             <p class="fade year" aria-hidden="true">{m.year}</p>
@@ -51,7 +59,7 @@ const roomNumeral = (id?: string) => rooms.find((r) => r.id === id)?.numeral;
               <p class="mt-3 text-paper/80 text-pretty">{m.text}</p>
               {m.room && (
                 <a href={`#room-${m.room}`} class="label link mt-4 inline-block text-gold-dim hover:text-gold">
-                  Room {roomNumeral(m.room)} <span aria-hidden="true">→</span>
+                  {t.room} {roomNumeral(m.room)} <span aria-hidden="true">→</span>
                 </a>
               )}
             </div>

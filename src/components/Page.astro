@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from './Nav.astro';
+import Hero from './Hero.astro';
+import Biography from './Biography.astro';
+import Works from './Works.astro';
+import Collections from './Collections.astro';
+import Footer from './Footer.astro';
+import Lightbox from './Lightbox.astro';
+import ToTop from './ToTop.astro';
+import { useT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+
+<Layout lang={lang} title={t.metaTitle} description={t.metaDescription}>
+  <Nav lang={lang} />
+  <main id="main">
+    <Hero lang={lang} />
+    <Biography lang={lang} />
+    <Works lang={lang} />
+    <Collections lang={lang} />
+  </main>
+  <Footer lang={lang} />
+  <Lightbox lang={lang} />
+  <ToTop lang={lang} />
+
+  <script>
+    // "Lights come up" as each piece enters the viewport.
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('is-lit');
+          io.unobserve(e.target);
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.08 },
+    );
+    document.querySelectorAll('.reveal, .reveal-group').forEach((el) => io.observe(el));
+  </script>
+</Layout>
