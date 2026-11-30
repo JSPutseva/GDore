@@ -1,0 +1,197 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import { art, credit } from '../lib/art';
+import type { Plate, Room } from '../data/works';
+
+interface Props {
+  plate: Plate & { no: number };
+  room: Room;
+  flip: boolean;
+}
+
+const { plate, room, flip } = Astro.props;
+const img = art(plate.slug);
+const src = credit(plate.slug);
+const landscape = img.width / img.height > 1.05;
+// Lightbox rendition: mozjpeg handles dense hatching better than WebP at this size.
+const full = await getImage({ src: img, width: Math.min(img.width, 1600), format: 'jpg', quality: 76 });
+const no = String(plate.no).padStart(2, '0');
+const captionId = `cap-${plate.slug}`;
+---
+
+<figure class:list={['plate reveal-group fade-exit', { 'is-flipped': flip, 'is-landscape': landscape }]}>
+  <a
+    href={full.src}
+    class="plate-image fade-art"
+    data-lightbox
+    data-no={no}
+    data-title={plate.title}
+    data-meta={`${room.title} · ${plate.ref} · ${room.year}`}
+    data-alt={plate.alt}
+    data-width={full.attributes.width}
+    data-height={full.attributes.height}
+    aria-describedby={captionId}
+  >
+    <span class="sr-only">Enlarge plate {plate.no}: {plate.title}</span>
+    <Picture
+      src={img}
+      formats={['avif']}
+      widths={[480, 720, 960, 1280]}
+      width={Math.min(img.width, 1280)}
+      quality={68}
+      sizes={landscape ? '(min-width: 1024px) 62vw, 92vw' : '(min-width: 1024px) 46vw, 92vw'}
+      alt={plate.alt}
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="zoom-hint label" aria-hidden="true">View</span>
+  </a>
+
+  <figcaption id={captionId} class="plate-caption">
+    <p class="fade label text-gold" style="--d:.5s">Cat. {no}</p>
+    <h4 style="--d:.65s" class="fade mt-3 text-[1.625rem] leading-tight italic text-balance sm:text-[1.875rem]">{plate.title}</h4>
+    {plate.quote && (
+      <blockquote class="fade quote" style="--d:.8s">
+        {plate.quote.split('\n').map((line, i, all) => (
+          <>
+            {i === 0 && <span aria-hidden="true" class="text-gold">“</span>}
+            {line}
+            {i === all.length - 1 ? <span aria-hidden="true" class="text-gold">”</span> : <br />}
+          </>
+        ))}
+      </blockquote>
+    )}
+    <dl class="fade meta" style="--d:.95s">
+      <dt class="sr-only">Source text</dt>
+      <dd>{room.title}, {plate.ref}</dd>
+      <dt class="sr-only">Medium</dt>
+      <dd>Wood engraving after Gustave Doré, {room.year}</dd>
+    </dl>
+    {plate.note && <p class="fade note" style="--d:1.05s">{plate.note}</p>}
+    <a href={src.page} class="fade link label mt-5 inline-block text-paper-dim" style="--d:1.15s" rel="noopener">
+      Source<span class="sr-only">: {src.file} on Wikimedia Commons</span>
+    </a>
+  </figcaption>
+</figure>
+
+<style>
+  .plate {
+    display: grid;
+    gap: 2rem;
+    align-items: end;
+  }
+  @media (min-width: 1024px) {
+    .plate {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 3.5rem;
+    }
+    .plate-image {
+      grid-column: 1 / span 7;
+    }
+    .plate-caption {
+      grid-column: 8 / span 4;
+    }
+    .plate.is-landscape .plate-image {
+      grid-column: 1 / span 8;
+    }
+    .plate.is-landscape .plate-caption {
+      grid-column: 9 / span 4;
+    }
+    .plate.is-flipped .plate-image {
+      grid-column: 6 / span 7;
+      grid-row: 1;
+    }
+    .plate.is-flipped .plate-caption {
+      grid-column: 2 / span 4;
+      grid-row: 1;
+      text-align: right;
+    }
+    .plate.is-flipped.is-landscape .plate-image {
+      grid-column: 5 / span 8;
+    }
+    .plate.is-flipped.is-landscape .plate-caption {
+      grid-column: 1 / span 4;
+    }
+    .plate.is-flipped .quote {
+      border-left: 0;
+      padding-left: 0;
+      border-right: 1px solid var(--color-gold-dim);
+      padding-right: 1.25rem;
+    }
+  }
+
+  /* The plate hangs under a gallery spotlight */
+  .plate-image {
+    position: relative;
+    display: block;
+    cursor: zoom-in;
+    isolation: isolate;
+  }
+  .plate-image::before {
+    content: "";
+    position: absolute;
+    inset: -18% -14% -6%;
+    z-index: -1;
+    background: radial-gradient(ellipse 50% 55% at 50% 30%, rgb(255 238 200 / 0.075), transparent 70%);
+    pointer-events: none;
+  }
+  .plate-image :global(img) {
+    width: 100%;
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.95), 0 0 0 1px rgb(233 227 211 / 0.06);
+    outline: 1px solid var(--color-hair);
+    outline-offset: 14px;
+    transition: outline-color 0.5s, transform 0.9s var(--ease-gallery);
+  }
+  .plate-image:hover :global(img),
+  .plate-image:focus-visible :global(img) {
+    outline-color: var(--color-gold-dim);
+    transform: scale(1.008);
+  }
+  .plate-image:focus-visible {
+    outline: none;
+  }
+
+  .zoom-hint {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.4rem 0.75rem;
+    background: rgb(10 9 8 / 0.75);
+    color: var(--color-paper);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .plate-image:hover .zoom-hint,
+  .plate-image:focus-visible .zoom-hint {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .zoom-hint {
+      opacity: 0.85;
+    }
+  }
+
+  .quote {
+    margin-top: 1.25rem;
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--color-gold-dim);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: rgb(233 227 211 / 0.88);
+  }
+
+  .meta {
+    margin-top: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-paper-dim);
+  }
+
+  .note {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: rgb(233 227 211 / 0.75);
+    font-style: italic;
+  }
+</style>

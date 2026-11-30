@@ -1,0 +1,139 @@
+{
+  "_comment": "slug -> Wikimedia Commons file. kind: plate|photo are converted to grayscale; painting keeps colour. Run `npm run fetch:images` after editing.",
+  "pl-satan-flight": {
+    "file": "File:Paradise Lost 12.jpg",
+    "kind": "plate"
+  },
+  "pl-fall-rebel-angels": {
+    "file": "File:Paradise Lost 1.jpg",
+    "kind": "plate"
+  },
+  "pl-satan-rises": {
+    "file": "File:Paradise Lost 2.jpg",
+    "kind": "plate"
+  },
+  "pl-gates-of-hell": {
+    "file": "File:Paradise Lost 8.jpg",
+    "kind": "plate"
+  },
+  "pl-me-miserable": {
+    "file": "File:Paradise Lost 13.jpg",
+    "kind": "plate"
+  },
+  "inf-dark-wood": {
+    "file": "File:Gustave Dore Inferno1.jpg",
+    "kind": "plate"
+  },
+  "inf-charon": {
+    "file": "File:Gustave Doré - Dante Alighieri - Inferno - Plate 9 (Canto III - Charon).jpg",
+    "kind": "plate"
+  },
+  "inf-francesca": {
+    "file": "File:Gustave Doré - Dante Alighieri - Inferno - Plate 15 (Canto V - Francesca di Rimini).jpg",
+    "kind": "plate"
+  },
+  "inf-lucifer": {
+    "file": "File:DVinfernoLuciferKingOfHell m.jpg",
+    "kind": "plate"
+  },
+  "bib-creation-light": {
+    "file": "File:Creation of Light (89392244).jpg",
+    "kind": "plate"
+  },
+  "bib-deluge": {
+    "file": "File:Gustave Doré - The Holy Bible - Plate I, The Deluge.jpg",
+    "kind": "plate"
+  },
+  "bib-babel": {
+    "file": "File:Gustave Dore Bible The Tower of Babel.jpg",
+    "kind": "plate"
+  },
+  "bib-leviathan": {
+    "file": "File:Destruction of Leviathan.png",
+    "kind": "plate"
+  },
+  "dq-disorderly-notions": {
+    "file": "File:Gustave Doré - Miguel de Cervantes - Don Quixote - Part 1 - Chapter 1 - Plate 1 \"A world of disorderly notions, picked out of his books, crowded into his imagination\".jpg",
+    "kind": "plate"
+  },
+  "dq-windmills": {
+    "file": "File:Adventure with the Windmills.jpg",
+    "kind": "plate"
+  },
+  "dq-enchanted": {
+    "file": "File:The Enchantment of Don Quixote.jpg",
+    "kind": "plate"
+  },
+  "am-albatross": {
+    "file": "File:Rime of the Ancient Mariner-Albatross-Dore.jpg",
+    "kind": "plate"
+  },
+  "am-ice": {
+    "file": "File:Der Alte Matrose b 07.jpg",
+    "kind": "plate"
+  },
+  "am-dice": {
+    "file": "File:Der Alte Matrose b 15.jpg",
+    "kind": "plate"
+  },
+  "am-water-snakes": {
+    "file": "File:Der Alte Matrose b 21.jpg",
+    "kind": "plate"
+  },
+  "ldn-over-rail": {
+    "file": "File:Bpt6k10470488 f277.jpg",
+    "kind": "plate"
+  },
+  "ldn-ludgate": {
+    "file": "File:Bpt6k10470488 f271.jpg",
+    "kind": "plate"
+  },
+  "ldn-wentworth": {
+    "file": "File:Bpt6k10470488 f289.jpg",
+    "kind": "plate"
+  },
+  "ldn-newgate": {
+    "file": "File:Bpt6k10470488 f313.jpg",
+    "kind": "plate"
+  },
+  "rv-death-globe": {
+    "file": "File:Paul Gustave Dore Raven1.jpg",
+    "kind": "plate"
+  },
+  "rv-window": {
+    "file": "File:Dore The Raven 1884-11.jpg",
+    "kind": "plate"
+  },
+  "rv-shadow": {
+    "file": "File:Dore raven shadow2.jpg",
+    "kind": "plate"
+  },
+  "portrait-nadar": {
+    "file": "File:Gustave Doré by Nadar - Getty Museum.jpg",
+    "kind": "photo"
+  },
+  "ptg-praetorium": {
+    "file": "File:59 Gustave Doré, Le Christ quittant le prétoire, 1867-72.jpg",
+    "kind": "painting"
+  },
+  "ptg-enigma": {
+    "file": "File:L'Enigme de Gustave Doré.jpg",
+    "kind": "painting"
+  },
+  "ptg-vale-tears": {
+    "file": "File:Gustave Doré - La Vallée de larmes.jpg",
+    "kind": "painting"
+  },
+  "ptg-dante-virgil": {
+    "file": "File:Gustave Doré - Dante et Virgile dans le neuvième cercle de l'Enfer.jpg",
+    "kind": "painting"
+  },
+  "ptg-flower-sellers": {
+    "file": "File:Gustave Doré - Flower Sellers of London - Google Art Project.jpg",
+    "kind": "painting"
+  },
+  "ptg-quixote-met": {
+    "file": "File:Don Quixote and Sancho Panza Entertained by Basil and Quiteria MET DP318275.jpg",
+    "kind": "painting"
+  }
+}

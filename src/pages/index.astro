@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Biography from '../components/Biography.astro';
+import Works from '../components/Works.astro';
+import Collections from '../components/Collections.astro';
+import Footer from '../components/Footer.astro';
+import Lightbox from '../components/Lightbox.astro';
+---
+
+<Layout
+  title="Gustave Doré — An Exhibition"
+  description="A one-page exhibition of Gustave Doré (1832–1883): his life, seven rooms of engravings from Dante to Poe, and where to see his paintings today."
+>
+  <Nav />
+  <main id="main">
+    <Hero />
+    <Biography />
+    <Works />
+    <Collections />
+  </main>
+  <Footer />
+  <Lightbox />
+
+  <script>
+    // "Lights come up" as each piece enters the viewport.
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('is-lit');
+          io.unobserve(e.target);
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.08 },
+    );
+    document.querySelectorAll('.reveal, .reveal-group').forEach((el) => io.observe(el));
+  </script>
+</Layout>

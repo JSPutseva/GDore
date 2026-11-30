@@ -1,0 +1,169 @@
+---
+import { Picture } from 'astro:assets';
+import SectionHead from './SectionHead.astro';
+import { art, credit } from '../lib/art';
+import { featured, index, elsewhere, inPrint, museumCount, countryCount } from '../data/collections';
+
+const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+const countries = words[countryCount] ?? String(countryCount);
+---
+
+<section id="collections" class="relative py-28 sm:py-40" aria-labelledby="collections-title">
+  <SectionHead kicker="Where to see his paintings" title="Collections" id="collections-title">
+    <p>
+      Doré wanted above all to be taken seriously as a painter, and he worked on canvases many metres wide.
+      Today his paintings hang in at least {museumCount} public museums in {countries} countries. These six are the places to start.
+    </p>
+  </SectionHead>
+
+  <ul class="featured mx-auto mt-20 max-w-7xl px-6 sm:mt-28 lg:px-10" role="list">
+    {featured.map((f, i) => (
+      <li class="reveal-group featured-item" style={`--d0:${(i % 2) * 0.15}s`}>
+        <article aria-labelledby={`f-${f.slug}`}>
+          <a href={credit(f.slug).page} style="--d:var(--d0)" class="fade-art block painting" rel="noopener" aria-label={`${f.work}, image source on Wikimedia Commons`}>
+            <Picture
+              src={art(f.slug)}
+              formats={['avif']}
+              widths={[480, 720, 960, 1280]}
+              width={1280}
+              quality={72}
+              sizes="(min-width: 1024px) 44vw, 92vw"
+              alt={f.alt}
+              loading="lazy"
+            />
+          </a>
+          <p class="fade label mt-8 text-gold" style="--d:calc(var(--d0) + .45s)">{f.city} <span aria-hidden="true">·</span> {f.country}</p>
+          <h3 id={`f-${f.slug}`} style="--d:calc(var(--d0) + .6s)" class="fade mt-3 text-[1.75rem] leading-tight">{f.museum}</h3>
+          <p class="fade mt-3 text-[1.1875rem] leading-snug" style="--d:calc(var(--d0) + .75s)">
+            <cite class="italic">{f.work}</cite>, {f.year}
+            {f.original && <span class="block text-[0.9375rem] text-paper-dim italic">{f.original}</span>}
+          </p>
+          <p class="fade mt-4 text-paper/80 text-pretty" style="--d:calc(var(--d0) + .9s)">{f.note}</p>
+          <a href={f.url} class="fade link label mt-5 inline-block text-paper-dim" style="--d:calc(var(--d0) + 1.05s)" rel="noopener">
+            Visit the museum <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      </li>
+    ))}
+  </ul>
+
+  <div class="mx-auto mt-36 max-w-6xl px-6">
+    <div class="reveal-group"><div class="ornament" aria-hidden="true"><span class="fade text-[0.6rem]">◆</span></div></div>
+
+    <div class="reveal-group mt-20 grid gap-12 md:grid-cols-2">
+      {elsewhere.map((e, i) => (
+        <div style={`--d:${i * 0.2}s`} class="fade border-l border-gold-dim/60 pl-6">
+          <p class="label text-gold">{e.place}</p>
+          <h3 class="mt-3 text-[1.625rem] italic">{e.title}</h3>
+          <p class="mt-3 text-paper/80 text-pretty">{e.note}</p>
+          <a href={e.url} class="link label mt-4 inline-block text-paper-dim" rel="noopener">Photographs <span aria-hidden="true">↗</span></a>
+        </div>
+      ))}
+    </div>
+
+    <h3 class="reveal mt-32 text-center text-[clamp(2rem,4.5vw,3rem)] italic">Also in the collections of…</h3>
+    <p class="reveal mx-auto mt-4 max-w-xl text-center text-[0.9375rem] text-paper-dim">
+      Compiled from Wikidata, November 2026. Paintings go on loan or into storage, so check with the museum before you travel.
+    </p>
+
+    <div class="index mt-16">
+      {index.map((c) => (
+        <section class="reveal index-country" aria-labelledby={`c-${c.country}`}>
+          <h4 id={`c-${c.country}`} class="label border-b border-hair pb-3 text-gold">{c.country}</h4>
+          <ul class="mt-4 space-y-4" role="list">
+            {c.museums.map((m) => (
+              <li>
+                <a href={m.url} class="link-plain" rel="noopener">{m.name}</a>
+                <span class="text-paper-dim">, {m.city}</span>
+                <span class="block text-[0.9375rem] leading-snug text-paper/65 italic">{m.works.join(' · ')}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <div class="reveal mt-32 border-y border-hair py-14">
+      <h3 class="text-center text-[1.875rem] italic">The engravings, in print</h3>
+      <p class="mx-auto mt-3 max-w-xl text-center text-paper-dim">
+        The plates were made to be printed, and the books themselves are the original works. Many complete editions are free to read online.
+      </p>
+      <ul class="mt-10 grid gap-8 sm:grid-cols-3" role="list">
+        {inPrint.map((p) => (
+          <li class="text-center">
+            <a href={p.url} class="link text-[1.25rem]" rel="noopener">{p.name}</a>
+            <p class="mt-2 text-[0.9375rem] text-paper-dim text-pretty">{p.what}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .featured {
+    display: grid;
+    gap: 6rem 4rem;
+  }
+  @media (min-width: 1024px) {
+    .featured {
+      grid-template-columns: 1fr 1fr;
+    }
+    /* stagger the two columns like a hang on two walls */
+    .featured-item:nth-child(even) {
+      margin-top: 9rem;
+    }
+  }
+
+  .painting {
+    position: relative;
+    isolation: isolate;
+  }
+  .painting::before {
+    content: "";
+    position: absolute;
+    inset: -14% -10% -4%;
+    z-index: -1;
+    background: radial-gradient(ellipse 50% 55% at 50% 30%, rgb(255 238 200 / 0.07), transparent 70%);
+  }
+  .painting :global(img) {
+    width: 100%;
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.95);
+    outline: 1px solid var(--color-hair);
+    outline-offset: 12px;
+    transition: outline-color 0.5s;
+  }
+  .painting:hover :global(img) {
+    outline-color: var(--color-gold-dim);
+  }
+
+  .index {
+    columns: 1;
+    column-gap: 4rem;
+  }
+  @media (min-width: 768px) {
+    .index {
+      columns: 2;
+    }
+  }
+  @media (min-width: 1100px) {
+    .index {
+      columns: 3;
+    }
+  }
+  .index-country {
+    break-inside: avoid;
+    margin-bottom: 3.5rem;
+  }
+
+  .link-plain {
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .link-plain:hover {
+    color: var(--color-gold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+</style>
