@@ -8,6 +8,8 @@ interface Props {
 const t = useT(Astro.props.lang);
 
 const year = new Date().getFullYear();
+const author = { name: 'JannaP', url: 'https://www.jsputseva.com' };
+const [beforeAuthor, afterAuthor] = t.colophon(year).split('{author}');
 const credits = Object.entries(allCredits);
 ---
 
@@ -35,7 +37,7 @@ const credits = Object.entries(allCredits);
     </details>
 
     <p class="mt-head text-note text-paper-dim">
-      {t.colophon(year)}
+      {beforeAuthor}<a href={author.url} class="link text-paper" target="_blank" rel="noopener" aria-describedby="new-tab">{author.name}</a>{afterAuthor}
     </p>
   </div>
 </footer>

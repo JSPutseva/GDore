@@ -196,9 +196,21 @@ const t = useT(Astro.props.lang);
     text-shadow: 0 0 2px var(--color-ink), 0 0 8px var(--color-ink);
     animation: fade-in 2s var(--ease-gallery) 2.3s both;
   }
+  /* Phones: no room side by side, so the credit sits under the "born" line, sharing its left edge,
+     and both rise a little to stay clear of the faded bottom edge of the plate. */
   @media (max-width: 639px) {
+    .born {
+      left: 6%;
+      bottom: 25%;
+    }
     .plate-credit {
-      display: none;
+      left: 6%;
+      right: auto;
+      bottom: 18%;
+      padding: 0.45rem 1.25rem;
+      margin-left: -1.25rem; /* the smoke padding shouldn't push the text off the shared edge */
+      font-size: 0.625rem;
+      background: radial-gradient(closest-side, rgb(10 9 8 / 0.8), rgb(10 9 8 / 0.55) 65%, transparent);
     }
   }
 

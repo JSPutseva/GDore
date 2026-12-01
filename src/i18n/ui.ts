@@ -90,7 +90,8 @@ const en = {
   creditsNote:
     'All works shown are by Gustave Doré and are in the public domain. Scans come from Wikimedia Commons, and the engravings have been converted to grayscale for this exhibition.',
   quotesNote: '',
-  colophon: (year: number) => `A one-page exhibition. Designed & built by JannaP, ${year}. Set in Libre Bodoni.`,
+  /** {author} is replaced by a link to the author's site */
+  colophon: (year: number) => `A one-page exhibition. Designed & built by {author}, ${year}. Set in Libre Bodoni.`,
 };
 
 export type UI = typeof en;
@@ -165,7 +166,7 @@ const fr: UI = {
     'Toutes les œuvres présentées sont de Gustave Doré et appartiennent au domaine public. Les numérisations proviennent de Wikimedia Commons ; les gravures ont été converties en niveaux de gris pour cette exposition.',
   quotesNote:
     'Citations bibliques : traduction Louis Segond (1910). Les autres citations sont données dans leur langue d’origine, accompagnées d’une traduction libre établie pour cette exposition.',
-  colophon: (year) => `Une exposition en une page. Conçue et réalisée par JannaP, ${year}. Composée en Libre Bodoni.`,
+  colophon: (year) => `Une exposition en une page. Conçue et réalisée par {author}, ${year}. Composée en Libre Bodoni.`,
 };
 
 export function useT(lang: Lang): UI {
