@@ -52,7 +52,7 @@ const captionId = `cap-${plate.slug}`;
 
   <figcaption id={captionId} class="plate-caption">
     <p class="fade label text-gold" style="--d:.5s">{t.cat} {no}</p>
-    <h4 style="--d:.65s" class="fade mt-3 text-[1.625rem] leading-tight italic text-balance sm:text-[1.875rem]">{plate.title}</h4>
+    <h4 style="--d:.65s" class="fade mt-3 text-h4 leading-tight italic text-balance">{plate.title}</h4>
     {plate.quote && (
       <blockquote class="fade quote" style="--d:.8s">
         {plate.quote.split('\n').map((line, i, all) => (
@@ -85,7 +85,7 @@ const captionId = `cap-${plate.slug}`;
 <style>
   .plate {
     display: grid;
-    gap: 2rem;
+    gap: clamp(1.5rem, 6vw, 2rem);
     align-items: end;
   }
   @media (min-width: 1024px) {
@@ -147,7 +147,7 @@ const captionId = `cap-${plate.slug}`;
     width: 100%;
     box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.95), 0 0 0 1px rgb(233 227 211 / 0.06);
     outline: 1px solid var(--color-hair);
-    outline-offset: 14px;
+    outline-offset: clamp(8px, 2.5vw, 14px);
     transition: outline-color 0.5s, transform 0.9s var(--ease-gallery);
   }
   .plate-image:hover :global(img),
@@ -183,14 +183,14 @@ const captionId = `cap-${plate.slug}`;
     margin-top: 1.25rem;
     padding-left: 1.25rem;
     border-left: 1px solid var(--color-gold-dim);
-    font-size: 1.125rem;
+    font-size: var(--text-quote);
     line-height: 1.6;
     color: rgb(233 227 211 / 0.88);
   }
 
   .translation {
     margin-top: 0.75rem;
-    font-size: 0.9375rem;
+    font-size: var(--text-note);
     line-height: 1.55;
     font-style: italic;
     color: var(--color-paper-dim);
@@ -211,14 +211,14 @@ const captionId = `cap-${plate.slug}`;
 
   .meta {
     margin-top: 1.25rem;
-    font-size: 0.9375rem;
+    font-size: var(--text-note);
     line-height: 1.5;
     color: var(--color-paper-dim);
   }
 
   .note {
     margin-top: 1rem;
-    font-size: 0.9375rem;
+    font-size: var(--text-note);
     line-height: 1.55;
     color: rgb(233 227 211 / 0.75);
     font-style: italic;

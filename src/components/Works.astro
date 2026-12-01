@@ -14,19 +14,19 @@ const rooms = getRooms(lang);
 const catalogue = getCatalogue(lang);
 ---
 
-<section id="works" class="relative py-28 sm:py-40" aria-labelledby="works-title">
+<section id="works" class="relative py-section" aria-labelledby="works-title">
   <RoomNav lang={lang} />
   <SectionHead kicker={t.worksKicker(rooms.length, catalogue.length)} title={t.worksTitle} id="works-title">
     <p>{t.worksIntro}</p>
   </SectionHead>
 
-  <nav aria-label={t.roomsAria} class="reveal-group mx-auto mt-20 max-w-5xl px-6">
+  <nav aria-label={t.roomsAria} class="reveal-group mx-auto mt-head max-w-5xl px-gutter">
     <ol class="room-index">
       {rooms.map((r, i) => (
         <li class="fade" style={`--d:${0.1 + i * 0.08}s`}>
           <a href={`#room-${r.id}`} class="room-index-link">
             <span class="label text-gold-dim">{t.room} {r.numeral}</span>
-            <span class="mt-1 block text-[1.125rem] leading-snug italic">{r.title}</span>
+            <span class="mt-1 block text-body leading-snug italic">{r.title}</span>
             <span class="mt-1 block text-[0.8125rem] text-paper-dim">{r.year}</span>
           </a>
         </li>
@@ -36,16 +36,16 @@ const catalogue = getCatalogue(lang);
 
   {rooms.map((room) => (
     <section id={`room-${room.id}`} class="room" aria-labelledby={`room-${room.id}-title`}>
-      <header class="reveal-group mx-auto max-w-3xl px-6 text-center">
+      <header class="reveal-group mx-auto max-w-3xl px-gutter text-center">
         <p class="fade label text-gold">{t.room} {room.numeral}</p>
-        <h3 id={`room-${room.id}-title`} style="--d:.15s" class="fade mt-4 text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1.05] italic text-balance">
+        <h3 id={`room-${room.id}-title`} style="--d:.15s" class="fade mt-4 text-h3 leading-[1.05] italic text-balance">
           {room.title}
         </h3>
         <p class="fade mt-4 text-paper-dim" style="--d:.3s">{room.author} <span aria-hidden="true">·</span> {room.year}</p>
         <p class="fade wall-text" style="--d:.5s">{room.wall}</p>
       </header>
 
-      <div class="mx-auto mt-20 max-w-7xl space-y-28 px-6 sm:mt-28 sm:space-y-40 lg:px-10">
+      <div class="mx-auto mt-head max-w-7xl space-y-gap px-gutter">
         {catalogue
           .filter((p) => p.room.id === room.id)
           .map((plate, i) => <Plate lang={lang} plate={plate} room={room} flip={i % 2 === 1} />)}
@@ -78,7 +78,7 @@ const catalogue = getCatalogue(lang);
   .room-index-link {
     display: block;
     height: 100%;
-    padding: 1.25rem 1rem 1.35rem;
+    padding: clamp(0.875rem, 3.5vw, 1.25rem) clamp(0.75rem, 3vw, 1rem);
     text-decoration: none;
     transition: background-color 0.4s, color 0.3s;
   }
@@ -88,19 +88,14 @@ const catalogue = getCatalogue(lang);
   }
 
   .room {
-    padding-top: 9rem;
+    padding-top: var(--spacing-room);
     scroll-margin-top: 2rem;
-  }
-  @media (min-width: 640px) {
-    .room {
-      padding-top: 13rem;
-    }
   }
 
   .wall-text {
-    margin: 2.5rem auto 0;
+    margin: clamp(1.5rem, 6vw, 2.5rem) auto 0;
     max-width: 38rem;
-    font-size: 1.1875rem;
+    font-size: var(--text-lead);
     line-height: 1.75;
     color: rgb(233 227 211 / 0.85);
     text-wrap: pretty;

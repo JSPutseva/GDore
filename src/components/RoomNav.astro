@@ -79,7 +79,7 @@ const rooms = getRooms(Astro.props.lang);
     display: flex;
     align-items: baseline;
     gap: 0.5rem;
-    padding: 0.8rem 0.9rem 0.85rem;
+    padding: clamp(0.65rem, 2.5vw, 0.8rem) clamp(0.6rem, 2.5vw, 0.9rem) clamp(0.7rem, 2.6vw, 0.85rem);
     white-space: nowrap;
     text-decoration: none;
     color: var(--color-paper-dim);
@@ -95,7 +95,7 @@ const rooms = getRooms(Astro.props.lang);
     transition: color 0.3s;
   }
   .name {
-    font-size: 1rem;
+    font-size: clamp(0.9375rem, 3.9vw, 1rem);
     font-style: italic;
   }
   .room-bar-link::after {

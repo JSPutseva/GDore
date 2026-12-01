@@ -11,19 +11,19 @@ const year = new Date().getFullYear();
 const credits = Object.entries(allCredits);
 ---
 
-<footer class="border-t border-hair px-6 pt-20 pb-14">
+<footer class="border-t border-hair px-gutter pt-head pb-14">
   <div class="reveal-group mx-auto max-w-5xl text-center">
-    <p class="fade text-[2.5rem] font-bold text-gold">Gustave Doré</p>
+    <p class="fade text-[clamp(1.75rem,1rem+3.5vw,2.5rem)] font-bold text-gold">Gustave Doré</p>
     <p style="--d:.2s" class="fade label mt-3 text-paper-dim">1832 <span aria-hidden="true">—</span><span class="sr-only">{t.to}</span> 1883</p>
 
-    <details class="credits mx-auto mt-14 max-w-3xl text-left">
+    <details class="credits mx-auto mt-head max-w-3xl text-left">
       <summary class="label cursor-pointer text-center text-paper-dim hover:text-gold">
         {t.imageSources} ({credits.length})
       </summary>
-      <p class="mt-6 text-[0.9375rem] text-paper-dim">
+      <p class="mt-6 text-note text-paper-dim">
         {t.creditsNote}
       </p>
-      {t.quotesNote && <p class="mt-3 text-[0.9375rem] text-paper-dim">{t.quotesNote}</p>}
+      {t.quotesNote && <p class="mt-3 text-note text-paper-dim">{t.quotesNote}</p>}
       <ul class="mt-6 columns-1 gap-8 text-[0.875rem] leading-relaxed text-paper/70 sm:columns-2" role="list">
         {credits.map(([, c]) => (
           <li class="break-inside-avoid">
@@ -34,7 +34,7 @@ const credits = Object.entries(allCredits);
       </ul>
     </details>
 
-    <p class="mt-14 text-[0.9375rem] text-paper-dim">
+    <p class="mt-head text-note text-paper-dim">
       {t.colophon(year)}
     </p>
   </div>

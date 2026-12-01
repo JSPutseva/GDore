@@ -17,12 +17,12 @@ const portrait = credit('portrait-nadar');
 const roomNumeral = (id?: string) => rooms.find((r) => r.id === id)?.numeral;
 ---
 
-<section id="biography" class="relative py-28 sm:py-40" aria-labelledby="biography-title">
+<section id="biography" class="relative py-section" aria-labelledby="biography-title">
   <SectionHead kicker={t.bioKicker} title={t.bioTitle} id="biography-title" />
 
-  <div class="mx-auto mt-20 grid max-w-6xl gap-16 px-6 sm:mt-28 lg:grid-cols-12 lg:gap-20">
+  <div class="mx-auto mt-head grid max-w-6xl gap-head px-gutter lg:grid-cols-12 lg:gap-20">
     <figure class="reveal-group lg:col-span-5">
-      <div class="lg:sticky lg:top-28">
+      <div class="mx-auto max-w-[85%] sm:max-w-md lg:sticky lg:top-28 lg:max-w-none">
         <div class="portrait-frame fade-art">
           <Picture
             src={art('portrait-nadar')}
@@ -36,7 +36,7 @@ const roomNumeral = (id?: string) => rooms.find((r) => r.id === id)?.numeral;
             class="w-full"
           />
         </div>
-        <figcaption style="--d:.6s" class="fade mt-6 text-[0.9375rem] leading-snug text-paper-dim">
+        <figcaption style="--d:.6s" class="fade mt-6 text-note leading-snug text-paper-dim">
           <span class="italic text-paper">Gustave Doré</span>, {t.portraitCaption}
           <a href={portrait.page} class="link ml-1 whitespace-nowrap" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">{t.source}</a>
         </figcaption>
@@ -44,16 +44,16 @@ const roomNumeral = (id?: string) => rooms.find((r) => r.id === id)?.numeral;
     </figure>
 
     <div class="lg:col-span-7">
-      <div class="reveal-group space-y-6 text-[1.25rem] leading-[1.75] text-pretty">
+      <div class="reveal-group space-y-6 text-lead leading-[1.75] text-pretty">
         {intro.map((p, i) => <p class:list={['fade', i === 0 ? 'dropcap' : 'text-paper/85']} style={`--d:${i * 0.25}s`}>{p}</p>)}
       </div>
 
-      <ol class="timeline mt-20" aria-label={t.chronology}>
+      <ol class="timeline mt-head" aria-label={t.chronology}>
         {timeline.map((m) => (
           <li class="reveal-group moment">
             <p class="fade year" aria-hidden="true">{m.year}</p>
-            <div class="fade pb-12" style="--d:.18s">
-              <h3 class="text-[1.5rem] leading-tight italic">
+            <div class="fade pb-[clamp(2rem,7vw,3rem)]" style="--d:.18s">
+              <h3 class="text-moment leading-tight italic">
                 <span class="sr-only">{m.year}: </span>{m.title}
               </h3>
               <p class="mt-3 text-paper/80 text-pretty">{m.text}</p>
@@ -83,24 +83,21 @@ const roomNumeral = (id?: string) => rooms.find((r) => r.id === id)?.numeral;
 
   .dropcap::first-letter {
     float: left;
-    font-size: 5.25rem;
+    font-size: 4.2em; /* relative to the paragraph, so it shrinks with it */
     line-height: 0.82;
     padding: 0.35rem 0.75rem 0 0;
     color: var(--color-gold);
     font-weight: 700;
   }
 
+  /* Date column is a share of the width (20%), so the text keeps room on narrow screens */
   .moment {
+    --year-col: clamp(4.25rem, 20%, 8.5rem);
+    --col-gap: clamp(1rem, 5%, 2.5rem);
     display: grid;
-    grid-template-columns: 6.5rem 1fr;
-    gap: 1.5rem;
+    grid-template-columns: var(--year-col) 1fr;
+    gap: var(--col-gap);
     position: relative;
-  }
-  @media (min-width: 640px) {
-    .moment {
-      grid-template-columns: 8.5rem 1fr;
-      gap: 2.5rem;
-    }
   }
   /* vertical hairline joining the dates */
   .moment::before {
@@ -108,21 +105,16 @@ const roomNumeral = (id?: string) => rooms.find((r) => r.id === id)?.numeral;
     position: absolute;
     top: 0.6rem;
     bottom: 0;
-    left: calc(6.5rem + 0.75rem);
+    left: calc(var(--year-col) + var(--col-gap) / 2);
     width: 1px;
     background: var(--color-hair);
-  }
-  @media (min-width: 640px) {
-    .moment::before {
-      left: calc(8.5rem + 1.25rem);
-    }
   }
   .moment:last-child::before {
     display: none;
   }
 
   .year {
-    font-size: clamp(2.25rem, 4vw, 3rem);
+    font-size: var(--text-year);
     line-height: 1;
     color: var(--color-gold);
     font-variant-numeric: oldstyle-nums;
