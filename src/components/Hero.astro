@@ -101,8 +101,8 @@ const t = useT(Astro.props.lang);
     position: absolute;
     inset: 0;
     animation:
-      ken-burns 26s var(--ease-gallery) both,
-      from-dark 3.2s var(--ease-gallery) both;
+      ken-burns calc(26s * var(--motion)) var(--ease-gallery) both,
+      from-dark calc(3.2s * var(--motion)) var(--ease-gallery) both;
   }
   .plate-inner :global(.hero-img) {
     width: 100%;
@@ -152,7 +152,7 @@ const t = useT(Astro.props.lang);
     line-height: 0.95;
     letter-spacing: -0.01em;
     text-shadow: 0 2px 40px rgb(10 9 8 / 0.65), 0 0 2px rgb(10 9 8 / 0.4);
-    animation: title-in 2.4s var(--ease-gallery) both;
+    animation: title-in calc(2.4s * var(--motion)) var(--ease-gallery) both;
   }
 
   /* Sits on busy hatching, so it gets a soft band of "smoke" that fades out at the ends */
@@ -166,7 +166,7 @@ const t = useT(Astro.props.lang);
     color: #f4efe3;
     background: radial-gradient(closest-side, rgb(10 9 8 / 0.82), rgb(10 9 8 / 0.6) 60%, transparent);
     text-shadow: 0 0 2px var(--color-ink), 0 0 10px var(--color-ink);
-    animation: fade-in 2s var(--ease-gallery) 1.6s both;
+    animation: fade-in calc(2s * var(--motion)) var(--ease-gallery) calc(1.6s * var(--motion)) both;
   }
   @media (max-width: 639px) {
     .hero-dates {
@@ -182,7 +182,7 @@ const t = useT(Astro.props.lang);
     font-size: clamp(1.05rem, 1.6vw, 1.35rem);
     line-height: 1.3;
     text-shadow: 0 1px 14px var(--color-ink), 0 0 3px var(--color-ink);
-    animation: fade-in 2s var(--ease-gallery) 2.1s both;
+    animation: fade-in calc(2s * var(--motion)) var(--ease-gallery) calc(2.1s * var(--motion)) both;
   }
 
   .plate-credit {
@@ -194,7 +194,7 @@ const t = useT(Astro.props.lang);
     font-size: 0.6875rem;
     background: radial-gradient(closest-side, rgb(10 9 8 / 0.75), rgb(10 9 8 / 0.5) 60%, transparent);
     text-shadow: 0 0 2px var(--color-ink), 0 0 8px var(--color-ink);
-    animation: fade-in 2s var(--ease-gallery) 2.3s both;
+    animation: fade-in calc(2s * var(--motion)) var(--ease-gallery) calc(2.3s * var(--motion)) both;
   }
   /* Phones: no room side by side, so the credit sits under the "born" line, sharing its left edge,
      and both rise a little to stay clear of the faded bottom edge of the plate. */

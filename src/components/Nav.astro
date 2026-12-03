@@ -51,7 +51,7 @@ const langs = Object.entries(languages) as [Lang, (typeof languages)[Lang]][];
   .nav {
     border-bottom: 1px solid transparent;
     transition: border-color 0.6s;
-    animation: nav-in 1.6s var(--ease-gallery) 0.2s both;
+    animation: nav-in calc(1.6s * var(--motion)) var(--ease-gallery) calc(0.2s * var(--motion)) both;
   }
   @keyframes nav-in {
     from { opacity: 0; transform: translateY(-0.75rem); }
